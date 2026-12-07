@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet">
+<!-- © Liyonzy Designs. This concept site, its code and images are proprietary and provided for review only. Not for reuse, copying or redistribution. -->
+<meta name="copyright" content="© Liyonzy Designs — all rights reserved. For client review only.">
 <title>Pamdee Fashion — Website Concept Preview</title>
 <meta name="description" content="Elegance, handmade for your moment. Akwete, kente and lace, handmade in Accra — website concept preview for Pamdee Fashion.">
 
@@ -849,6 +851,12 @@ body.loading{overflow:hidden}
 .totop:hover{background:#4a1a52}
 .totop svg{width:20px;height:20px}
 @media (max-width:900px){.totop{width:48px;height:48px;right:16px;bottom:96px}.totop svg{width:17px;height:17px}}
+
+/* ===== content protection ===== */
+body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+img,video{-webkit-user-drag:none;user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;pointer-events:auto}
+img{-webkit-touch-callout:none}
 </style>
 </head>
 <body class="loading">
@@ -1750,6 +1758,27 @@ addEventListener('scroll',()=>{const h=document.querySelector('.hero');document.
 /* ============ INIT ============ */
 renderGrid();renderCart();renderWish();observe();
 if(location.hash.startsWith('#piece-')){const id=location.hash.slice(7);if(byId(id))openQV(id)}
+
+/* ============ CONTENT PROTECTION ============ */
+(()=>{
+  const editable=t=>t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+  document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault()});
+  document.addEventListener('dragstart',e=>{if(e.target&&(e.target.tagName==='IMG'||e.target.tagName==='VIDEO'))e.preventDefault()});
+  document.addEventListener('copy',e=>{if(!editable(e.target))e.preventDefault()});
+  document.addEventListener('keydown',e=>{
+    const k=e.key?e.key.toLowerCase():'';
+    const blocked=
+      k==='f12'||
+      (e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k))||
+      (e.metaKey&&e.altKey&&['i','j','c'].includes(k))||
+      ((e.ctrlKey||e.metaKey)&&k==='u')||
+      ((e.ctrlKey||e.metaKey)&&k==='s');
+    if(blocked){e.preventDefault();e.stopPropagation()}
+  },true);
+  const css='font-size:13px;color:#C9A25A;font-family:Jost,sans-serif';
+  console.log('%cPamdee Fashion','font-size:20px;font-weight:bold;color:#E6C98A');
+  console.log('%cThis website concept and its code are the property of Liyonzy Designs. Copying, scraping or redistributing this site or its assets is not permitted.',css);
+})();
 </script>
 </body>
 </html>
